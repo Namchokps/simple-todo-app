@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Todo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>รายการสิ่งที่ต้องทำ</h1>
+  <ul id="list"></ul>
+  <script>
+    fetch('/api/tasks')
+      .then(r => r.json())
+      .then(tasks => {
+        document.getElementById('list').innerHTML =
+          tasks.map(t => `<li>${t}</li>`).join('');
+      });
+  </script>
+</body>
+</html>
